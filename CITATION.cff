@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this artifact or methodology, please cite it as below."
+title: "l1i-footprint-bench: Controlled ISO C17 L1 Instruction Cache Footprint Sweep (ZND-02)"
+version: "1.0.0"
+date-released: "2026-12-16"
+license: MIT
+authors:
+  - family-names: "Morbeck"
+    given-names: "R."
+    affiliation: "Merun Labs, Brasília, DF, Brazil"
+keywords:
+  - software metrics
+  - SLOC
+  - L1I cache
+  - code bloat
+  - functional density
+  - C17

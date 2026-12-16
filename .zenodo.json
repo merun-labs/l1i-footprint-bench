@@ -1,0 +1,23 @@
+{
+  "title": "l1i-footprint-bench: Controlled ISO C17 L1 Instruction Cache Footprint Sweep (ZND-02)",
+  "description": "Reproducible ISO C17 artifact accompanying ZND-02 ('Beyond SLOC: Functional Density, L1 Instruction Cache Budgets, and the Structural Cost of Code Bloat'). Measures pure instruction-cache (L1I/L2) latency penalties under constant per-call ALU work across active code footprints from 3.0 KiB to 384.0 KiB using data-dependent indirect dispatch and symmetric ABBA timing (r = 15).",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Morbeck, R.",
+      "affiliation": "Merun Labs, Brasília, DF, Brazil"
+    }
+  ],
+  "keywords": [
+    "software metrics",
+    "SLOC",
+    "L1 instruction cache",
+    "code bloat",
+    "functional density",
+    "ISO C17",
+    "performance engineering"
+  ],
+  "language": "eng"
+}
