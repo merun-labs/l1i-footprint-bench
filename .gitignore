@@ -1,0 +1,8 @@
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+l1i_footprint_bench
+build/
+__pycache__/
