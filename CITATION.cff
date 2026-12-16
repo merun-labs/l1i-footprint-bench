@@ -1,9 +1,10 @@
-cff-version: 1.2.0
+﻿cff-version: 1.2.0
 message: "If you use this artifact or methodology, please cite it as below."
 title: "l1i-footprint-bench: Controlled ISO C17 L1 Instruction Cache Footprint Sweep (ZND-02)"
 version: "1.0.0"
 date-released: "2026-12-16"
 license: MIT
+repository-code: "https://github.com/merun-labs/l1i-footprint-bench"
 authors:
   - family-names: "Morbeck"
     given-names: "R."

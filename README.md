@@ -33,6 +33,15 @@ build_msvc.bat
 | **`64`** | **`48.0 KiB` (> 32 KiB L1I)** | **`0.60%`** | **`1.084x` (`+8.4%`)** | **`38.97 ns`** |
 | `512` | `384.0 KiB` (L2/L3) | `1.24%` | **`1.129x` (`+12.9%`)** | `40.01 ns` |
 
+## Papers & Bitcoin Blockchain Provenance
+
+- **Bilingual Preprints (`CC BY 4.0`):** [English (`EN`)](paper/ZND-02_Beyond_SLOC_Functional_Density_L1I_EN.pdf) · [Português (`PT-BR`)](paper/ZND-02_Alem_do_SLOC_Densidade_Funcional_L1I_PT-BR.pdf)
+- **Prior-Art Anchoring (Bitcoin Block `#980410`):** Independent cryptographic timestamps (`.ots` OpenTimestamps proofs + RegistrarObra certificates in 8 languages for the papers and English for the `v1.0.0` source snapshot) are included in [`proof/registrarobra/`](proof/registrarobra/README.md) ([TX `1805b786…`](https://mempool.space/tx/1805b786c795e3be4f6c78ef1cd86e7b90c4c04162be86f6d902458f685c3748)).
+
+## Methodology Note
+
+*AI-Accelerated Research:* Conception, architecture, experimental hypotheses, engineering decisions, and full accountability belong to the human author (R. Morbeck, Merun Labs). AI coding and editorial assistants were used to accelerate drafting, typesetting, and bilingual editing; all benchmarks and outputs were executed deterministically on real hardware and are independently reproducible with `make test` or `build_msvc.bat`.
+
 ## License
 
-Code is released under the **MIT License** (`LICENSE`). Accompanying bilingual papers (`EN` and `PT-BR`) on Zenodo are licensed under **CC BY 4.0**.
+Code is released under the **MIT License** (`LICENSE`). Accompanying bilingual papers (`EN` and `PT-BR`) in `paper/` and on Zenodo are licensed under **CC BY 4.0**.
