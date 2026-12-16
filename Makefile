@@ -1,10 +1,11 @@
 CC ?= cc
-CFLAGS ?= -O2 -std=c17 -Wall -Wextra
+CFLAGS ?= -O2 -std=c17 -Wall -Wextra -Werror -pthread
+LDFLAGS ?= -lm -pthread
 
 all: l1i_footprint_bench
 
 l1i_footprint_bench: l1i_footprint_bench.c
-	$(CC) $(CFLAGS) l1i_footprint_bench.c -o l1i_footprint_bench
+	$(CC) $(CFLAGS) l1i_footprint_bench.c -o l1i_footprint_bench $(LDFLAGS)
 
 test: l1i_footprint_bench
 	./l1i_footprint_bench

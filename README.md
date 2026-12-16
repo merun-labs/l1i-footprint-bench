@@ -1,44 +1,45 @@
-# l1i-footprint-bench
+﻿# l1i-footprint-bench
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Standard: ISO C17](https://img.shields.io/badge/Standard-ISO%20C17-00599C.svg)]()
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25294686.svg)](https://doi.org/10.5281/zenodo.25294686)
 
-**Reproducible artifact for ZND-02:** *"Beyond SLOC: Functional Density, L1 Instruction Cache Budgets, and the Structural Cost of Code Bloat"* (R. Morbeck, Merun Labs, Brasília, DF, Brazil).
+**Reproducible artifact for ZND-02 (`v1.1`):** *"Beyond SLOC: Functional Density, L1 Instruction Cache Budgets, and the Structural Cost of Code Bloat"* (R. Morbeck, Merun Labs, Brasília, DF, Brazil · [ORCID 0009-0009-8291-4263](https://orcid.org/0009-0009-8291-4263)).
 
-## Overview
+## Overview (`v1.1` — Dual-Silicon Bare-Metal Validation)
 
-Measures the pure latency penalty of instruction-cache (L1I/L2) bloat while holding per-call ALU work **100% constant**. Dispatches $400{,}000$ data-dependent indirect calls across working sets from $3.0\,\text{KiB}$ ($4$ functions) to $384.0\,\text{KiB}$ ($512$ functions) under symmetric `ABBA` timing ($r = 15$).
+Instantiates `512` uniquely parameterized `noinline` C17 functions and sweeps active working sets from `4` to `512` functions under data-dependent indirect dispatch (100% constant ALU work per call) with Core-2 pinning, palindromic `ABBA` (`r = 15`), `95%` percentile bootstrap CIs (`B = 4,000`), exact $2^{15}$ Wilcoxon signed-rank tests, and Cliff's $\delta$.
 
 ## Quick Reproduction
 
-### Linux / macOS (GCC or Clang)
 ```bash
+# Linux / macOS (GCC or Clang)
 make test
 ```
-
-### Windows (MSVC x64 Developer Command Prompt)
 ```bat
+:: Windows (MSVC x64 Developer Command Prompt)
 build_msvc.bat
 ```
 
-## Reference Results (`MSVC 18 x64 /O2 /OPT:NOICF`, `r = 15` ABBA)
+## Dual-Silicon Bare-Metal Results (`32 KiB` vs. `64 KiB` Physical L1I)
 
-| Active Functions | Code Footprint (`.text`) | Paired `rIQR` | Slowdown vs. `3 KiB` | Latency |
-| :---: | :---: | :---: | :---: | :---: |
-| `4` | `3.0 KiB` | `0.60%` | `1.000x` | `35.49 ns` |
-| `32` | `24.0 KiB` (near L1I) | `0.73%` | `1.044x` (`+4.4%`) | `37.34 ns` |
-| **`64`** | **`48.0 KiB` (> 32 KiB L1I)** | **`0.60%`** | **`1.084x` (`+8.4%`)** | **`38.97 ns`** |
-| `512` | `384.0 KiB` (L2/L3) | `1.24%` | **`1.129x` (`+12.9%`)** | `40.01 ns` |
+| Active Fns | AMD Zen 2 / MSVC (`32 KiB` L1I) | `rIQR` | Intel Arrow Lake / GCC 15.2 (`64 KiB` L1I) | `rIQR` | Wilcoxon $p$ | Cliff $\delta$ |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `4` | `3.0 KiB` · `0.994x` (`38.39 ns`) | `4.80%` | `2.6 KiB` · `1.001x` (`29.65 ns`) | `0.51%` | `8.04e-01` | `+0.02` |
+| `32` | `24.0 KiB` · `1.051x` (`40.23 ns`) | `0.51%` | `21.0 KiB` · `1.031x` (`29.86 ns`) | `1.19%` | `6.10e-05` | `+0.88` |
+| `64` | **`48.0 KiB (>32K)` · `1.081x`** | **`0.79%`** | `42.0 KiB (<64K)` · `1.049x` | `1.43%` | `6.10e-05` | `+0.89` |
+| `128` | `96.0 KiB` · `1.110x` (`NOISY*`) | `10.1%` | **`84.0 KiB (>64K)` · `1.071x`** | **`0.79%`** | `6.10e-05` | `+1.00` |
+| `256` | `192.0 KiB` · `1.127x` | `1.06%` | `168.0 KiB` · `1.143x` | `2.16%` | `6.10e-05` | `+1.00` |
+| `512` | **`384.0 KiB` · `1.130x` (`+13.0%`)** | **`0.72%`** | **`336.0 KiB` · `1.181x` (`+18.1%`)** | **`1.06%`** | `6.10e-05` | `+1.00` |
 
 ## Papers & Bitcoin Blockchain Provenance
 
-- **Bilingual Preprints (`CC BY 4.0`):** [English (`EN`)](paper/ZND-02_Beyond_SLOC_Functional_Density_L1I_EN.pdf) · [Português (`PT-BR`)](paper/ZND-02_Alem_do_SLOC_Densidade_Funcional_L1I_PT-BR.pdf)
-- **Prior-Art Anchoring (Bitcoin Block `#980410`):** Independent cryptographic timestamps (`.ots` OpenTimestamps proofs + RegistrarObra certificates in 8 languages for the papers and English for the `v1.0.0` source snapshot) are included in [`proof/registrarobra/`](proof/registrarobra/README.md) ([TX `1805b786…`](https://mempool.space/tx/1805b786c795e3be4f6c78ef1cd86e7b90c4c04162be86f6d902458f685c3748)).
+- **Bilingual Preprints (`v1.1`, `CC BY 4.0`):** [English (`EN`)](paper/ZND-02_Beyond_SLOC_Functional_Density_L1I_EN.pdf) · [Português (`PT-BR`)](paper/ZND-02_Alem_do_SLOC_Densidade_Funcional_L1I_PT-BR.pdf)
+- **Prior-Art Anchoring (Bitcoin Block `#980410`):** Independent `.ots` OpenTimestamps proofs and RegistrarObra certificates archived in [`proof/registrarobra/`](proof/registrarobra/README.md) ([TX `1805b786…`](https://mempool.space/tx/1805b786c795e3be4f6c78ef1cd86e7b90c4c04162be86f6d902458f685c3748)).
 
 ## Methodology Note
 
-*AI-Accelerated Research:* Conception, architecture, experimental hypotheses, engineering decisions, and full accountability belong to the human author (R. Morbeck, Merun Labs). AI coding and editorial assistants were used to accelerate drafting, typesetting, and bilingual editing; all benchmarks and outputs were executed deterministically on real hardware and are independently reproducible with `make test` or `build_msvc.bat`.
+*AI-Accelerated Research:* Conception, architecture, experimental hypotheses, engineering decisions, and full accountability belong to the human author (R. Morbeck, Merun Labs). AI coding and editorial assistants were used to accelerate drafting, typesetting, and bilingual editing; all benchmarks and outputs were executed deterministically on real bare-metal hardware and are independently reproducible with `make test` or `build_msvc.bat`.
 
 ## License
 
