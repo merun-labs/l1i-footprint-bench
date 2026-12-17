@@ -3,7 +3,7 @@
  *   "Beyond SLOC: Functional Density, L1 Instruction Cache Budgets, and the Structural Cost of Code Bloat"
  * Author: R. Morbeck (Merun Labs, Brasilia, DF, Brazil) — ORCID: 0009-0009-8291-4263 — MIT License
  *
- * v1.1 (ACM/IEEE/USENIX Grade):
+ * v1.1 (Reproducible Artifact):
  *   - Core-2 thread affinity pinning (Windows SetThreadAffinityMask / Linux pthread_setaffinity_np)
  *   - Palindromic ABBA r=15 paired ratios with fail-closed rIQR <= 5.0% gate
  *   - Deterministic 95% Percentile Bootstrap CI (B=4000), Exact Wilcoxon Signed-Rank p, & Cliff's Delta

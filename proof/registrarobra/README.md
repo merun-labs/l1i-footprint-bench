@@ -32,10 +32,10 @@ sha256sum paper/ZND-02_Beyond_SLOC_Functional_Density_L1I_EN.pdf \
 ```bash
 # Requires opentimestamps-client (`pip install opentimestamps-client`)
 ots verify proof/registrarobra/ots/prova-blockchain-arquivo-367DC4C0.ots \
-           -f paper/ZND-02_Beyond_SLOC_Functional_Density_L1I_EN.pdf
+           -f /tmp/v10_anchored.pdf  # extract v1.0 via: git show 0bf4dcd:paper/ZND-02_Beyond_SLOC_Functional_Density_L1I_EN.pdf
 
 ots verify proof/registrarobra/ots/prova-blockchain-arquivo-639B7AB1.ots \
-           -f paper/ZND-02_Alem_do_SLOC_Densidade_Funcional_L1I_PT-BR.pdf
+           -f /tmp/v10_anchored.pdf  # extract v1.0 via: git show 0bf4dcd:paper/ZND-02_Alem_do_SLOC_Densidade_Funcional_L1I_PT-BR.pdf
 ```
 
 ### 3. Verify Online
@@ -44,3 +44,5 @@ ots verify proof/registrarobra/ots/prova-blockchain-arquivo-639B7AB1.ots \
   - Paper EN: https://registrarobra.com.br/verificar?hash=6be3eff208d7bace20ef808e7cb7532210717954ea9978ccbe5df0efb9d345c1
   - Paper PT-BR: https://registrarobra.com.br/verificar?hash=701f04a891f3bd8272b72117a019ad907949571b198c776d65e9dc87484ad35a
   - Source `v1.0.0`: https://registrarobra.com.br/verificar?hash=462cf98fa82dd8f470b2993e2b597a61314ff4290f17286af2f88e466be0a521
+
+> **Version Provenance Note (`v1.0` Anchor vs. `v1.2` PDFs):** The SHA-256 digests and OpenTimestamps (`.ots`) proofs in this directory anchor the **initial `v1.0` release** prior to subsequent `v1.1`/`v1.2` academic revisions. To verify the `.ots` proofs against the exact anchored `v1.0` bytes, extract the `v1.0` file via `git show 0bf4dcd:paper/<file>.pdf > /tmp/v10.pdf` (when present in repository history) or use the original `v1.0` Zenodo archival zip rather than passing the revised `v1.2` PDF in `paper/`.

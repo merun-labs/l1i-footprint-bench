@@ -1,6 +1,6 @@
 {
   "title": "l1i-footprint-bench: Controlled ISO C17 L1 Instruction Cache Footprint Sweep (ZND-02)",
-  "description": "v1.2.0 (ACM/IEEE/USENIX empirical standard) ISO C17 artifact accompanying ZND-02 ('Beyond SLOC: Functional Density, L1 Instruction Cache Budgets, and the Structural Cost of Code Bloat'). Adds Core-2 pinning, 95% bootstrap CIs (B=4000), exact Wilcoxon p-values, Cliff's Delta, and dual-silicon bare-metal validation across AMD Zen 2 (32 KiB L1I, MSVC 19.50) and Intel Arrow Lake (64 KiB P-core L1I, GCC 15.2.0).",
+  "description": "v1.2.0 (ACM/USENIX artifact evaluation guidelines) ISO C17 artifact accompanying ZND-02 ('Beyond SLOC: Functional Density, L1 Instruction Cache Budgets, and the Structural Cost of Code Bloat'). Adds Core-2 pinning, 95% bootstrap CIs (B=4000), exact Wilcoxon p-values, Cliff's Delta, and dual-silicon bare-metal validation across AMD Zen 2 (32 KiB L1I, MSVC 19.50) and Intel Arrow Lake (64 KiB P-core L1I, GCC 15.2.0).",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
